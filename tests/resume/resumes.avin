@@ -1,7 +1,13 @@
-module tests.packages.letters
+module resume
 
 // Resumes: the column of the dates, the order the pieces are read in, and where pages end.
-import tests.packages.documents.{Pages, assertHas, assertLacks, assertOrder, settled}
+import texish.testing.{
+  assertHas,
+  assertInOrder as assertOrder,
+  assertLacks,
+  Pages,
+  settledPages as settled,
+}
 
 private resume(source: string) -> Pages =
   settled("\\use{resume}\n\\name{Ann Lee} \\contact{Portland} \\contact{ann@lee.example}\n\n"

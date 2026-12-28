@@ -6,6 +6,12 @@
 \use{resume}
 ```
 
+It comes with texish. A project with a manifest names it, with the version that it is set with:
+
+```sh
+texish add resume
+```
+
 ## A small resume
 
 ```texish
@@ -57,7 +63,7 @@ This gives the name in large type, the two contacts on a line under it with a po
 \end{entry}
 ```
 
-`\section` is that of [`document`](document.md#sections), without a number.
+`\section` is that of [`document`](https://github.com/texish/texish/blob/v0.0.4/docs/reference/packages/document.md#sections), without a number.
 
 - **title:** in bold at the beginning of the entry.
 - **place:** after the title.
@@ -84,7 +90,7 @@ Rebuilt the bells of nine stations.
 
 ## Settings and styles
 
-[Styling](../../styling.md) explains the names. `\geometry` after `\use{resume}` changes the paper and the margins.
+[Styling](https://github.com/texish/texish/blob/v0.0.4/docs/reference/../styling.md) explains the names. `\geometry` after `\use{resume}` changes the paper and the margins.
 
 | Name | What it is | Default |
 |---|---|---|
