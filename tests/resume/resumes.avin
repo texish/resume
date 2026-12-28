@@ -2,6 +2,7 @@ module resume
 
 // Resumes: the column of the dates, the order the pieces are read in, and where pages end.
 import texish.testing.{
+  nearTo as near,
   assertHas,
   assertInOrder as assertOrder,
   assertLacks,
