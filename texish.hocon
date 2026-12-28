@@ -3,5 +3,5 @@ package {
   version = "1.0.0"
   license = "ISC"
   texish = "0.0.4"
-  description = "What someone has done, on a page or two"
+  description = "A résumé of a page or two"
 }

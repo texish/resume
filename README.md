@@ -90,7 +90,7 @@ Rebuilt the bells of nine stations.
 
 ## Settings and styles
 
-[Styling](https://github.com/texish/texish/blob/v0.0.4/docs/reference/../styling.md) explains the names. `\geometry` after `\use{resume}` changes the paper and the margins.
+[Styling](https://github.com/texish/texish/blob/v0.0.4/docs/styling.md) explains the names. `\geometry` after `\use{resume}` changes the paper and the margins.
 
 | Name | What it is | Default |
 |---|---|---|
