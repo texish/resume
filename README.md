@@ -3,7 +3,7 @@
 `resume` sets what somebody has done, on a page or two: the dates in a column at the left, and the work beside them.
 
 ```text
-\use{resume}
+\usepackage{resume}
 ```
 
 It comes with texish. A project with a manifest names it, with the version that it is set with:
@@ -15,7 +15,7 @@ texish add resume
 ## A small resume
 
 ```texish
-\use{resume}
+\usepackage{resume}
 
 \name{Ann Lee}
 \contact{Portland, Maine}
@@ -25,11 +25,11 @@ A signal engineer with six years on the harbor line.
 
 \section{Work}
 
-\begin{entry} place:{Harbor Office} dates:{2021–2027} [Signal engineer]
+\begin{entry}[Signal engineer, place=Harbor Office, dates=2021–2027]
 Rebuilt the bells of nine stations.
 \end{entry}
 
-\begin{entry} place:{Point Railway} dates:{2018–2021} [Apprentice]
+\begin{entry}[Apprentice, place=Point Railway, dates=2018–2021]
 \begin{itemize}
 \item Kept the lamps.
 \item Wrote the night book.
@@ -38,7 +38,7 @@ Rebuilt the bells of nine stations.
 
 \section{Languages}
 
-\begin{entry} dates:{Fluent}
+\begin{entry}[dates=Fluent]
 English, Danish
 \end{entry}
 ```
@@ -58,18 +58,18 @@ This gives the name in large type, the two contacts on a line under it with a po
 
 ```text
 \section{heading}
-\begin{entry} place:{…} dates:{…} [title]
+\begin{entry}[title, place=…, dates=…]
 …
 \end{entry}
 ```
 
-`\section` is that of [`document`](https://github.com/texish/texish/blob/v0.0.4/docs/reference/packages/document.md#sections), without a number.
+`\section` is that of [`document`](https://github.com/texish/texish/blob/v0.0.5/docs/reference/packages/document.md#sections), without a number.
 
 - **title:** in bold at the beginning of the entry.
 - **place:** after the title.
 - **dates:** in the column at the left. Dates too wide for it are parted after the dash.
 
-Each can be left out. The text may be paragraphs or a list. Write the options before the title.
+Each can be left out. The title is first where there is one. The text may be paragraphs or a list.
 
 A heading stays with the entry below it, and an entry of up to 10 lines is not divided between pages. Pages after the first have the name and the number at the head.
 
@@ -78,19 +78,19 @@ A program that takes the text out of the PDF gets it in the order in which it is
 To have the dates at the right and the place on a line with them, or any other order, define `\entrylayout`:
 
 ```texish
-\def entrylayout title place {{\inplace\entryplacestyle\place}: {\inplace\entrytitlestyle\title}}
-\addto sectionstyle {\color{navy}}
+\renewcommand{\entrylayout}[title, place]{{\inplace\entryplacestyle\place}: {\inplace\entrytitlestyle\title}}
+\addto\sectionstyle{\color{navy}}
 \set sectionrulecolor {navy}
 \name{Ann Lee}
 \section{Work}
-\begin{entry} place:{Harbor Office} dates:{2021–2027} [Signal engineer]
+\begin{entry}[Signal engineer, place=Harbor Office, dates=2021–2027]
 Rebuilt the bells of nine stations.
 \end{entry}
 ```
 
 ## Settings and styles
 
-[Styling](https://github.com/texish/texish/blob/v0.0.4/docs/styling.md) explains the names. `\geometry` after `\use{resume}` changes the paper and the margins.
+[Styling](https://github.com/texish/texish/blob/v0.0.5/docs/styling.md) explains the names. `\geometry` after `\usepackage{resume}` changes the paper and the margins.
 
 | Name | What it is | Default |
 |---|---|---|
@@ -106,17 +106,17 @@ Rebuilt the bells of nine stations.
 | `entrylineabove` | between two entries of one line each | 3pt plus 1pt minus 1pt |
 | `entrytextabove` | between the title and the text | 0pt |
 | `resumekeep` | how many lines an entry may have and still not be divided | 10 |
-| `\namestyle` | the name | `headingfont` 22 regular |
-| `\contactstyle` | the contacts | `docfont` 9.5 regular |
-| `\sectionstyle` | a heading | `headingfont` 11 bold |
+| `\namestyle` | the name | `\headingfont`, 22pt |
+| `\contactstyle` | the contacts | 9.5pt |
+| `\sectionstyle` | a heading | `\headingfont`, 11pt, bold |
 | `\entrytitlestyle` | the title of an entry | bold |
 | `\entryplacestyle`, `\entrydatesstyle` | the place and the dates | nothing |
-| `\entrylayout title place` | the line an entry begins with | title, place |
-| `\resumeheadstyle` | the head of the later pages | `docfont` 9 regular |
-| `\resumeheadlayout name page` | its arrangement | the name at the left, the page at the right |
+| `\entrylayout{title}{place}` | the line an entry begins with | title, place |
+| `\resumeheadstyle` | the head of the later pages | 9pt |
+| `\resumeheadlayout{name}{page}` | its arrangement | the name at the left, the page at the right |
 | `\resumepagename` | its word | Page |
 
-The text is in `docfont` 10 regular, with lines 13pt apart, ragged right and without hyphens. `\def docfont {ebgaramond}` before `\use{resume}` has all of it in that typeface.
+The text is 10pt, with lines 13pt apart, ragged right and without hyphens. `\setmainfont{EB Garamond}` has all of it in that typeface.
 
 ## Messages
 

@@ -1,10 +1,10 @@
 // resume — what someone has done, on a page or two. A whole one:
 //
-//     \use{resume}
+//     \usepackage{resume}
 //     \name{Ann Lee} \contact{Portland, Maine} \contact{ann@lee.example}
 //
 //     \section{Work}
-//     \begin{entry} place:{Harbor Office} dates:{2021–2027} [Signal engineer]
+//     \begin{entry}[Signal engineer, place=Harbor Office, dates=2021–2027]
 //     Rebuilt the bells of nine stations.
 //     \end{entry}
 //
@@ -20,7 +20,7 @@
 // is not parted. The spaces give way a little, so that a few lines too many do not begin another page. The pages after the
 // first have a head with the name and the number.
 //
-// \geometry after \use{resume} changes the paper and the margins. The settings are
+// \geometry after \usepackage{resume} changes the paper and the margins. The settings are
 //
 //     resumedateswidth, resumedatessep      the width of the column of the dates, and the space beside it. Dates that
 //                                           are wider go on below
@@ -36,32 +36,31 @@
 //     resumekeep                            how many lines an entry may have and still not be parted (10)
 //     \namestyle, \contactstyle, \sectionstyle, \entrytitlestyle, \entryplacestyle, \entrydatesstyle, \resumeheadstyle
 //                                           how the pieces are set. The text is in the typeface of the document
-//     \entrylayout title place              the arrangement of the line that an entry begins with
-//     \resumeheadlayout name page           the head of the later pages
+//     \entrylayout{title}{place}            the arrangement of the line that an entry begins with
+//     \resumeheadlayout{name}{page}         the head of the later pages
 //     \resumepagename                       the word "Page"
 
-\use{document}
+\usepackage{document}
 
 // ---- The page --------------------------------------------------------------------
-\font \docfont 10 regular
-\set baselineskip {13pt}
+\normalfont\fontsize{10}{13}
 \set parindent {0pt}
 \set parskip {3pt plus 1pt minus 1pt}
 \set hyphenpenalty {10000}
 \raggedright
 \set clubpenalty {10000}
 \set widowpenalty {10000}
-\geometry left:1in right:1in top:0.9in bottom:0.8in headsep:24pt
-\def footline {}
-\def sectionsnumbered {0}
+\geometry{left=1in, right=1in, top=0.9in, bottom=0.8in, headsep=24pt}
+\renewcommand{\footline}{}
+\renewcommand{\sectionsnumbered}{0}
 
 // ---- Settings --------------------------------------------------------------------
 \set resumedateswidth {1.2in}
 \set resumedatessep {14pt}
 \set resumecontactabove {5pt}
 \set resumesummaryabove {8pt}
-\def resumecontactsep {0.45em}
-\def resumecontactmark {·}
+\newcommand{\resumecontactsep}{0.45em}
+\newcommand{\resumecontactmark}{·}
 \set sectionabove {15pt plus 3pt minus 5pt}
 \set sectionbelow {7pt plus 1pt minus 2pt}
 \set sectionrule {0.3pt}
@@ -76,18 +75,18 @@
 \set itemsep {0pt}
 \set listindent {12pt}
 
-\def namestyle {\font \headingfont 22 regular}
-\def contactstyle {\font \docfont 9.5 regular\set baselineskip {13pt}}
-\def sectionstyle {\font \headingfont 11 bold}
-\def entrytitlestyle {\bfseries}
-\def entryplacestyle {}
-\def entrydatesstyle {}
-\def resumeheadstyle {\font \docfont 9 regular}
-\def resumepagename {Page}
+\newcommand{\namestyle}{\normalfont\headingfont\fontsize{22}}
+\newcommand{\contactstyle}{\normalfont\fontsize{9.5}{13}}
+\renewcommand{\sectionstyle}{\normalfont\headingfont\fontsize{11}\bfseries}
+\newcommand{\entrytitlestyle}{\bfseries}
+\newcommand{\entryplacestyle}{}
+\newcommand{\entrydatesstyle}{}
+\newcommand{\resumeheadstyle}{\normalfont\fontsize{9}}
+\newcommand{\resumepagename}{Page}
 
 // ---- The two columns -------------------------------------------------------------
 // The text is set in by the column of the dates, and lists in it from there.
-\def resumeMargin {
+\newcommand{\resumeMargin}{
   \set resumeColumn = {resumedateswidth + resumedatessep}
   \set leftskip = {resumeColumn}
   \keep\set quotemargin = {resumeColumn}
@@ -99,33 +98,33 @@
 // Whether the manifest of a project says who the author is and what the title is, which the PDF then says of itself.
 \set resumeHasAuthor = {given(document.author)}
 \set resumeHasTitle = {given(document.title)}
-\def name words {
+\newcommand{\name}[words]{
   \par
   \keep\set resumeName {\words}
-  \if {not resumeHasAuthor}\pdfinfo{author}{\words}\fi
-  \if {not resumeHasTitle}\pdfinfo{title}{\words}\fi
+  \if {not resumeHasAuthor}\hypersetup{pdfauthor={\words}}\fi
+  \if {not resumeHasTitle}\hypersetup{pdftitle={\words}}\fi
   {\set leftskip {0pt}\set parskip {0pt}\inplace\namestyle\raggedright\noindent\words\par}
   \nobreak
   \ignorespaces
 }
 
 // The contacts are one paragraph, whose first begins it. Between two there is a mark, but not where a line ends.
-\def contact words {
-  \ifparagraph{\discretionary{}{}{\hskip\resumecontactsep\resumecontactmark\hskip\resumecontactsep}}{\par\vskip\resumecontactabove\keep\set resumeParSkip {\parskip}\set parskip {0pt}\noindent\set parskip {\resumesummaryabove}}
+\newcommand{\contact}[words]{
+  \ifparagraph{\discretionary{}{}{\hspace{\resumecontactsep}\resumecontactmark\hspace{\resumecontactsep}}}{\par\vspace{\resumecontactabove}\keep\set resumeParSkip {\parskip}\set parskip {0pt}\noindent\set parskip {\resumesummaryabove}}
   \mbox{\inplace\contactstyle\words}
   \ignorespaces
 }
 
 // ---- Sections --------------------------------------------------------------------
-\def sectionlayout num title {
+\renewcommand{\sectionlayout}[num, title]{
   \set leftskip {0pt}
   \setbox resumeHeadingBox \vbox{\inplace\sectionstyle\noindent\title\par}
   \set resumeHeadingDepth {\dp resumeHeadingBox}
   \box resumeHeadingBox
-  \if {sectionrule > 0pt}\nobreak\vskip{sectionrulesep - resumeHeadingDepth}\color{\sectionrulecolor}\hrule height:\sectionrule\fi
+  \if {sectionrule > 0pt}\nobreak\vspace{sectionrulesep - resumeHeadingDepth}\color{\sectionrulecolor}\hrule[height={\sectionrule}]\fi
 }
-\let resumeHeadingEnd \headingend
-\def headingend below {
+\let\resumeHeadingEnd\headingend
+\renewcommand{\headingend}[below]{
   \resumeMargin
   \if {given(resumeParSkip)}\set parskip {\resumeParSkip}\fi
   \global\set resumeShort {0}
@@ -133,13 +132,13 @@
 }
 
 // ---- Entries ---------------------------------------------------------------------
-\def entrylayout title place {
+\newcommand{\entrylayout}[title, place]{
   \if {given(\detokenize{\title})}{\inplace\entrytitlestyle\title}\fi
   \if {given(\detokenize{\title}) and given(\detokenize{\place})}, \fi
   \if {given(\detokenize{\place})}{\inplace\entryplacestyle\place}\fi
 }
 // Dates too wide for one line are parted after the dash.
-\def resumeDates dates {
+\newcommand{\resumeDates}[dates]{
   \set resumeSource {\detokenize{\dates}}
   \set resumeParts {\split{\resumeSource}{–}}
   \smash{\vtop{\set hsize = {resumedateswidth}\set leftskip {0pt}\set parskip {0pt}\raggedright\noindent\inplace\entrydatesstyle\for\resumeI{\range{1}{size(resumeParts)}}{\if {resumeI > 1}\allowbreak\fi\mbox{\scantokens{\the{resumeParts[resumeI]}}\if {resumeI < size(resumeParts)}–\fi}}\par}}
@@ -147,7 +146,7 @@
 // The entry is set in a box, to see how high it is. After the last thing in it a page may end, though nothing came below the
 // line it begins with.
 \set resumeShort {0}
-\newenvironment entry [title entryTitle:] [place entryPlace:] [dates entryDates:] {
+\newenvironment{entry}[title entryTitle=, place entryPlace=, dates entryDates=]{
   \par
   \resumeMargin
   \beginvbox resumeEntry
@@ -164,7 +163,7 @@
     \set parskip {\resumeOuterSkip}
   \fi
   \ignorespaces
-} {
+}{
   \par
   \endvbox
   \set resumeHeight = {ht("resumeEntry") + dp("resumeEntry")}
@@ -176,5 +175,5 @@
 }
 
 // ---- The later pages ---------------------------------------------------------------
-\def resumeheadlayout name page {\inplace\resumeheadstyle\name\hfil\resumepagename~\page}
-\def headline {\if {pageno > 1}\resumeheadlayout{\resumeName}{\thepage}\fi}
+\newcommand{\resumeheadlayout}[name, page]{\inplace\resumeheadstyle\name\hfil\resumepagename~\page}
+\renewcommand{\headline}{\if {value("page") > 1}\resumeheadlayout{\resumeName}{\thepage}\fi}
