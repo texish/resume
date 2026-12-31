@@ -70,10 +70,22 @@
 \set entrylineabove {3pt plus 1pt minus 1pt}
 \set entrytextabove {0pt}
 \set resumekeep {10}
+// The items of a list are as far apart as paragraphs are, at every level, and so are the paragraphs in one.
 \set listabove {0pt}
 \set listbelow {0pt}
 \set itemsep {0pt}
-\set listindent {12pt}
+\set parsep {3pt plus 1pt minus 1pt}
+\set sublistabove {0pt}
+\set sublistbelow {0pt}
+\set subitemsep {0pt}
+\set subparsep {3pt plus 1pt minus 1pt}
+\set subsublistabove {0pt}
+\set subsublistbelow {0pt}
+\set subsubparsep {3pt plus 1pt minus 1pt}
+\set leftmargini {12pt}
+\set leftmarginii {12pt}
+\set leftmarginiii {12pt}
+\set leftmarginiv {12pt}
 
 \newcommand{\namestyle}{\normalfont\headingfont\fontsize{22}}
 \newcommand{\contactstyle}{\normalfont\fontsize{9.5}{13}}

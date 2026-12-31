@@ -105,6 +105,8 @@ Rebuilt the bells of nine stations.
 | `entryabove` | the space over an entry | 8pt plus 2pt minus 3pt |
 | `entrylineabove` | between two entries of one line each | 3pt plus 1pt minus 1pt |
 | `entrytextabove` | between the title and the text | 0pt |
+| `parsep`, `subparsep`, `subsubparsep` | between the items of a list, by its level | 3pt plus 1pt minus 1pt |
+| `leftmargini` to `leftmarginiv` | how far a list is set in, by its level | 12pt |
 | `resumekeep` | how many lines an entry may have and still not be divided | 10 |
 | `\namestyle` | the name | `\headingfont`, 22pt |
 | `\contactstyle` | the contacts | 9.5pt |

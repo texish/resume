@@ -53,6 +53,20 @@ leading()
   assert(lines.length >= 4)
   for (upper, lower) in lines.zip(lines.drop(1)) do assert(near(lower - upper, 13.0))
 
+@test("the items of a list and of one in it are as far apart as paragraphs, and 12pt further in")
+lists()
+  val pages = resume(raw"\section{Work}"
+    + "\n"
+    + entry(
+      "[Technician]",
+      raw"First\par Second\begin{itemize}\item Third\par Fourth\item Fifth\begin{itemize}\item Sixth\item Seventh\end{itemize}\item Eighth\end{itemize}Ninth",
+    ))
+  val names = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth"]
+  for (upper, lower) in names.zip(names.drop(1))
+    assert(near(pages.y(lower) - pages.y(upper), 16.0), lower)
+  assert(near(pages.x("Fifth"), column + 12.0))
+  assert(near(pages.x("Seventh"), column + 24.0))
+
 @test("contacts are parted by a mark, and not where a line ends")
 contacts()
   assertHas(resume("x").text, "Portland · ann@lee.example")
